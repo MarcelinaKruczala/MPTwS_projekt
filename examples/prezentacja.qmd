@@ -1,19 +1,17 @@
 ---
-title: "Wpływ nasłonecznienia na transport i zanik *E. coli* w rzece"
+title: "Wpływ nasłonecznienia na transport i zanik E. coli w rzece"
 author: "Marcelina Kruczała"
 format:
-  revealjs:
-    theme: simple
-    slide-number: false
-    smaller: true
-  pdf: default
+  html: default
+  pdf:
+    geometry:
+      - landscape
+      - margin=1.5cm
 ---
-
-## {background-color="#ffffff"}
 
 :::: {.columns}
 
-::: {.column width="55%"}
+::: {.column width="52%"}
 
 **1. Pytanie badawcze**
 
@@ -29,32 +27,32 @@ format:
 
 * Równanie adwekcji-dyspersji 1D z fotodegradacją: $k(t) = k_d + k_s I(t)$.
 * Schemat numeryczny **QUICKEST** + *operator splitting*.
-* Testy stabilności ($C_a, C_d$), zbieżności i porównanie z rozwiązaniem analitycznym; analiza wymiarowości w pakiecie `pint`.
+* Testy stabilności ($C_a, C_d$), zbieżności i porównanie z rozwiązaniem analitycznym; analiza wymiarowości w `pint`.
 
 :::
 
-::: {.column width="45%"}
+::: {.column width="48%"}
 
 ```{python}
 #| echo: false
-#| fig-width: 5.5
-#| fig-height: 4.5
+#| fig-width: 5.2
+#| fig-height: 4.0
 
 import pandas as pd
 import matplotlib.pyplot as plt
 
 df = pd.read_csv("../data/solar_radiation.csv")
 
-plt.figure(figsize=(5.5, 4.2))
+plt.figure(figsize=(5.2, 3.8))
 plt.plot(df["hour"], df["I_sunny_Wm2"], "o-", color="#f59e0b", linewidth=2, label="Słoneczny dzień (lipiec)")
 plt.plot(df["hour"], df["I_cloudy_Wm2"], "s--", color="#64748b", linewidth=2, label="Pochmurny dzień (listopad)")
 plt.plot(df["hour"], df["I_night_Wm2"], ":", color="#1e293b", linewidth=2, label="Noc (brak UV)")
 
-plt.title("Rzeczywiste profile nasłonecznienia (Kraków)", fontsize=11, fontweight="bold")
+plt.title("Rzeczywiste profile nasłonecznienia (Kraków)", fontsize=10, fontweight="bold")
 plt.xlabel("Godzina doby")
 plt.ylabel("Promieniowanie słoneczne [W/m²]")
 plt.xticks(range(0, 25, 4))
 plt.grid(True, linestyle="--", alpha=0.5)
-plt.legend(fontsize=8.5)
+plt.legend(fontsize=8)
 plt.tight_layout()
 plt.show()
