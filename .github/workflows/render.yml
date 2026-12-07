@@ -48,11 +48,21 @@ jobs:
         run: |
           mkdir -p "$OUTPUT_DIR"
           cd "$NOTEBOOKS_DIR"
-          quarto render prezentacja_koncowa.ipynb \
+          quarto render prezentacja.ipynb \
             --to revealjs \
             --execute \
             --embed-resources
-          mv prezentacja_koncowa.html "../$OUTPUT_DIR/"
+          mv prezentacja.html "../$OUTPUT_DIR/"
+
+      - name: Render report
+        run: |
+          mkdir -p "$OUTPUT_DIR"
+          cd "$NOTEBOOKS_DIR"
+          quarto render report.ipynb \
+            --to "$RENDER_FORMAT" \
+            --execute \
+            --embed-resources
+          mv report.html report.pdf "../$OUTPUT_DIR/"
 
       - name: Upload generated files
         uses: actions/upload-artifact@v4
