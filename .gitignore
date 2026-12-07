@@ -224,3 +224,6 @@ __marimo__/
 
 #Folders
 brudnopis/
+
+/.quarto/
+**/*.quarto_ipynb

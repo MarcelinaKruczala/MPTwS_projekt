@@ -17,6 +17,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,12 +44,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
 
-      - name: Render notebooks
+      - name: Render RevealJS presentation
         run: |
-          quarto render "$NOTEBOOKS_DIR" \
-          --to "$RENDER_FORMAT" \
-          --execute \
-          --output-dir "$OUTPUT_DIR"
+          mkdir -p "$OUTPUT_DIR"
+          cd "$NOTEBOOKS_DIR"
+          quarto render prezentacja_koncowa.ipynb \
+            --to revealjs \
+            --execute \
+            --embed-resources
+          mv prezentacja_koncowa.html "../$OUTPUT_DIR/"
 
       - name: Upload generated files
         uses: actions/upload-artifact@v4

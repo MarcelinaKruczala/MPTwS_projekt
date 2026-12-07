@@ -21,20 +21,20 @@ WaterNorms = namedtuple(
 
 # parametry z ćwiczenia 4
 RIVER = RiverParams(
-    L_in=10.0 * ureg.meter, #odległość przed punktem zrzutu
-    L_out=2100.0 * ureg.meter, #długość badanego odcinka rzeki 
+    L_in=200.0 * ureg.meter, #odległość przed punktem zrzutu
+    L_out=10000.0 * ureg.meter, #długość badanego odcinka rzeki 
     A=21.0 * ureg.meter**2, #pole przekroju poprzecznego
     U=0.37 * ureg.meter / ureg.second, #średnia prędkość przepływu
     D=3.5 * ureg.meter**2 / ureg.second, #współczynnik dyspersji podłużnej
 )
 
 ECOLI = BacteriaParams(
-    k_d=0.8 / ureg.day, #stała zaniku w ciemności (na razie wzięte z ChatGPT, żeby sprawdzić działanie modelu, potem poszukam w literaturze)
-    k_s=0.5 * ureg.meter**2 / ureg.megajoule, #wrażliwość na promieniowanie słoneczne (też na razie z chata)
+    k_d=0.8 / ureg.day, #stała zaniku w ciemności
+    k_s=1.0 * ureg.meter**2 / ureg.megajoule, #wrażliwość na promieniowanie słoneczne
     initial_load=1.0e12 * ureg.CFU, #ładunek bakterii w awaryjnym zrzucie
 )
 
 NORMS = WaterNorms(
-    excellent=500.0 * ureg.CFU / (100 * ureg.milliliter),
-    sufficient=900.0 * ureg.CFU / (100 * ureg.milliliter),
+    excellent=500.0 * ureg.CFU / (100 * ureg.milliliter), #norma określająca wodę o doskonałej jakości
+    sufficient=900.0 * ureg.CFU / (100 * ureg.milliliter), #norma określająca max dopuszczalą wartość
 )

@@ -1,0 +1,24 @@
+/*-- scss:defaults --*/
+$body-bg: #181A24;
+$body-color: #F4A6C1;
+$presentation-heading-color: #C4B5FD;
+$link-color: #4DF0D0;
+
+/*-- scss:rules --*/
+.slide-logo {
+  right: 10px !important;
+  max-height: 10% !important;
+  width: auto !important;
+}
+
+figure {
+  text-align: center;
+}
+
+figure img {
+  border-radius: 5px;
+}
+
+span.MathJax, div.MathJax_Display {
+  color: #8EE8E0;
+}
