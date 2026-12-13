@@ -34,26 +34,7 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for citations */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-    }
-    .hanging-indent div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }  </style>
+  </style>
   <link rel="stylesheet" href="prezentacja_files/libs/revealjs/dist/theme/quarto-b521a08b76699c8c51edfdd7f2f73ceb.css">
   <link href="prezentacja_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="prezentacja_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -167,37 +148,29 @@ Marcelina Kruczała
 <h2>Cel projektu i pytanie badawcze</h2>
 <ul>
 <li><strong>Problem:</strong> Awaryjny zrzut nieoczyszczonych ścieków z bakteriami <em>E. coli</em> do rzeki.</li>
-<li><strong>Pytanie badawcze:</strong> Jak bardzo natężenie promieniowania słonecznego (dzień słoneczny, pochmurny, noc) skraca zasięg strefy przekroczenia norm UE?<span class="citation" data-cites="EU_2006"><sup>1</sup></span></li>
+<li><strong>Pytanie badawcze:</strong> Jak bardzo natężenie promieniowania słonecznego (dzień słoneczny, pochmurny, noc) skraca zasięg strefy przekroczenia norm UE <span class="citation" data-cites="EU_2006">[@EU_2006]</span>?</li>
 <li><strong>Normy kąpieliskowe UE:</strong>
 <ul>
 <li>jakość dostateczna: <strong>900 CFU / 100 ml</strong></li>
 <li>jakość doskonała: <strong>500 CFU / 100 ml</strong></li>
 </ul></li>
 </ul>
-<aside><ol class="aside-footnotes"><li id="fn1"><p><a href="#/bibliografia" role="doc-biblioref" onclick="">Parlament Europejski i Rada UE, <em>Dyrektywa 2006/7/WE Dotycząca Zarządzania Jakością Wody w Kąpieliskach</em>, <span class="uri">https://eur-lex.europa.eu/legal-content/PL/TXT/PDF/?uri=CELEX:32006L0007</span>, 2006</a>.</p></li></ol></aside></section>
+</section>
 <section id="model-matematyczny" class="slide level2 smaller">
 <h2>Model matematyczny</h2>
-<p>Transport 1D (adwekcja + dyspersja) z zanikiem pierwszego rzędu:<span class="citation" data-cites="Chapra_1997"><sup>1</sup></span></p>
+<p>Transport 1D (adwekcja + dyspersja) z zanikiem pierwszego rzędu <span class="citation" data-cites="Chapra_1997">[@Chapra_1997]</span>:</p>
 <p><span class="math display">\[\frac{\partial C}{\partial t} + U \frac{\partial C}{\partial x} = D \frac{\partial^2 C}{\partial x^2} - k(t)\,C\]</span></p>
 <p>Współczynnik zaniku zależny od nasłonecznienia <span class="math inline">\(I(t)\)</span>:</p>
 <p><span class="math display">\[k(t) = k_d + k_s \cdot I(t)\]</span></p>
 <ul>
 <li><strong>Metoda numeryczna:</strong> jawny schemat <strong>QUICKEST</strong> + <em>operator splitting</em> (osobny krok transportu i reakcji).</li>
 </ul>
-<aside><ol class="aside-footnotes"><li id="fn2"><p><a href="#/bibliografia" role="doc-biblioref" onclick="">Steven C. Chapra, <em>Surface Water-Quality Modeling</em> (McGraw-Hill, 1997)</a>.</p></li></ol></aside></section>
+</section>
 <section id="dane-wejściowe-nasłonecznienie-w-krakowie" class="slide level2">
 <h2>Dane wejściowe: nasłonecznienie w Krakowie</h2>
-<p>Dane pochodzą z API Open-Meteo.<span class="citation" data-cites="OpenMeteo_2024"><sup>1</sup></span></p>
-<div id="d4e86588" class="cell" data-execution_count="16">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="prezentacja_files/figure-revealjs/cell-3-output-1.svg"></p>
-</figure>
-</div>
-</div>
-</div>
-<aside><ol class="aside-footnotes"><li id="fn3"><p><a href="#/bibliografia" role="doc-biblioref" onclick="">Open-Meteo, <em>Free Weather API</em>, <span class="uri">https://open-meteo.com/</span>, 2024</a>.</p></li></ol></aside></section>
+<p>Dane pochodzą z API Open-Meteo <span class="citation" data-cites="OpenMeteo_2024">[@OpenMeteo_2024]</span>.</p>
+
+<img data-src="prezentacja_files/figure-revealjs/cell-3-output-1.svg" class="r-stretch"></section>
 <section id="wyniki-1-fala-e.-coli-dla-x-2-km" class="slide level2 smaller">
 <h2>Wyniki 1: Fala <em>E. coli</em> dla x = 2 km</h2>
 
@@ -206,7 +179,7 @@ Marcelina Kruczała
 <h2>Wyniki 2: Zasięg przekroczenia norm UE (0–25 km)</h2>
 <div class="columns">
 <div class="column" style="width:62%;">
-<div id="29182cc6" class="cell" data-execution_count="21">
+<div id="29182cc6" class="cell" data-execution_count="42">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -271,23 +244,16 @@ Marcelina Kruczała
 <section id="podsumowanie-i-wnioski-końcowe" class="slide level2 smaller">
 <h2>Podsumowanie i wnioski końcowe</h2>
 <ul>
-<li><strong>Odpowiedź na pytanie badawcze:</strong> Awaryjny zrzut ścieków powoduje przekroczenie norm kąpieliskowych UE (500 i 900 CFU/100 ml) na dystansie od kilku kilometrów w pełnym słońcu aż po niemal cały <strong>25-kilometrowy odcinek</strong> w warunkach nocnych.</li>
-<li><strong>Kluczowa rola promieniowania słonecznego:</strong> Inaktywacja UV w słoneczny dzień skraca czas trwania i zasięg strefy zagrożenia sanitarnego wielokrotnie w porównaniu do pory nocnej.</li>
+<li><strong>Odpowiedź na pytanie badawcze:</strong> Awaryjny zrzut ścieków powoduje przekroczenie norm kąpieliskowych UE (500 i 900 CFU/100 ml) na dystansie od ok. 1 km w pełnym słońcu aż po cały <strong>25-kilometrowy odcinek</strong> w warunkach nocnych.</li>
+<li><strong>Kluczowa rola promieniowania słonecznego:</strong> Inaktywacja UV w słoneczny dzień skraca czas trwania i zasięg strefy zagrożenia sanitarnego ponad 20-krotnie w porównaniu do pory nocnej.</li>
 <li><strong>Weryfikacja numeryczna (25 km):</strong>
 <ul>
-<li><strong>Stabilność:</strong> Dla <span class="math inline">\(\Delta x = 10\text{ m}\)</span> optymalny krok czasowy wynosi <span class="math inline">\(\Delta t = 10\text{ s}\)</span> (<span class="math inline">\(C_a = 0.35 &lt; 1\)</span>).</li>
+<li><strong>Stabilność:</strong> Dla <span class="math inline">\(\Delta x = 10\text{ m}\)</span> optymalny krok czasowy wynosi <span class="math inline">\(\Delta t = 10\text{ s}\)</span> (<span class="math inline">\(C_a = 0.37 &lt; 1\)</span>).</li>
 <li><strong>Zbieżność:</strong> Zagęszczenie siatki ze <span class="math inline">\(100\text{ m}\)</span> do <span class="math inline">\(10\text{ m}\)</span> redukuje błąd RMSE o rząd wielkości, zapewniając wiarygodne prognozy rozprzestrzeniania bakterii.</li>
 </ul></li>
 </ul>
-</section>
-<section id="bibliografia" class="slide level2 smaller scrollable">
-<h2>Bibliografia</h2>
-<div id="refs" role="list">
-
-</div>
 
 </section>
-
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="https://www.agh.edu.pl/typo3conf/ext/agh_layout/Resources/Public/img/Logo.svg" class="slide-logo"></p>
