@@ -227,3 +227,7 @@ brudnopis/
 
 /.quarto/
 **/*.quarto_ipynb
+
+*_files/
+*.html
+*.pdf

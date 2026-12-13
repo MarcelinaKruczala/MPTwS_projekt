@@ -2,7 +2,7 @@ from collections import namedtuple
 import pint
 
 ureg = pint.UnitRegistry()
-ureg.define("CFU = [bacteria]") #definicja jednostki CFU (Colony Forming Units), to określa liczbę jednostek tworzących kolonię
+ureg.define("CFU = [bacteria]") #definicja jednostki CFU (Colony Forming Units), określa liczbę jednostek tworzących kolonię
 
 RiverParams = namedtuple(
     "RiverParams",
@@ -11,7 +11,7 @@ RiverParams = namedtuple(
 
 BacteriaParams = namedtuple(
     "BacteriaParams",
-    ["k_d", "k_s", "initial_load"] #k_d - stała zanika bez obecności uv, k_s - stała zaniku w uv, initial_load - początkowe stężenie wrzucone do wody
+    ["k_d", "k_s", "initial_load"] #k_d - stała zanika bez obecności uv, k_s - stała zaniku w uv, initial_load - początkowy ładunek wrzucony do wody
 )
 
 WaterNorms = namedtuple(
@@ -22,8 +22,8 @@ WaterNorms = namedtuple(
 # parametry z ćwiczenia 4
 RIVER = RiverParams(
     L_in=200.0 * ureg.meter, #odległość przed punktem zrzutu
-    L_out=10000.0 * ureg.meter, #długość badanego odcinka rzeki 
-    A=21.0 * ureg.meter**2, #pole przekroju poprzecznego
+    L_out=25000.0 * ureg.meter, #długość badanego odcinka rzeki 
+    A=60.0 * ureg.meter**2, #pole przekroju poprzecznego
     U=0.37 * ureg.meter / ureg.second, #średnia prędkość przepływu
     D=3.5 * ureg.meter**2 / ureg.second, #współczynnik dyspersji podłużnej
 )
@@ -36,5 +36,5 @@ ECOLI = BacteriaParams(
 
 NORMS = WaterNorms(
     excellent=500.0 * ureg.CFU / (100 * ureg.milliliter), #norma określająca wodę o doskonałej jakości
-    sufficient=900.0 * ureg.CFU / (100 * ureg.milliliter), #norma określająca max dopuszczalą wartość
+    sufficient=900.0 * ureg.CFU / (100 * ureg.milliliter), #norma określająca wodę o dostatecznej jakości
 )
